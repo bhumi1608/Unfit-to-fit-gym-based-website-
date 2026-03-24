@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unfit to Fit — Transform or Regret</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Anybody:ital,wght@0,100;0,900;1,900&family=JetBrains+Mono:wght@300;400;700&family=Playfair+Display:ital,wght@1,400;1,700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Our Stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════
+       CUSTOM CURSOR
+  ═══════════════════════════════════════════ -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- ═══════════════════════════════════════════
+       NAVIGATION
+  ═══════════════════════════════════════════ -->
+  <nav id="nav">
+   <div class="n-logo" onclick="showPage('home')">
+  <svg width="18" height="22" viewBox="0 0 18 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M9,0 C9,0 17,7 17,13 C17,19 9,22 9,22 C9,22 1,19 1,13 C1,9 5,5 5,5 C5,5 5,13 9,13 C9,13 13,9 9,0Z" fill="#c8f135"/>
+    <path d="M9,9 C9,9 12,13 12,17 C12,20 9,22 9,22 C9,22 6,20 6,17 C6,13 9,9 9,9Z" fill="#0d0d0d" opacity="0.35"/>
+  </svg>
+  <span>UNFIT<em>TO</em>FIT</span>
+</div>
+    <ul class="n-links">
+      <li><a onclick="showPage('home')">Home</a></li>
+      <li><a onclick="showPage('programs')">Programs</a></li>
+      <li><a onclick="showPage('plans')">Plans</a></li>
+      <li><a onclick="showPage('nutrition')">Nutrition</a></li>
+      <li><a onclick="showPage('gyms')">Find Gyms</a></li>
+      <li><a onclick="showPage('about')">About</a></li>
+    </ul>
+    <button class="n-join" onclick="showPage('plans')">Join Now</button>
+    <div class="hamburger" id="ham" onclick="toggleMob()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mob-nav" id="mobNav">
+    <button class="mob-close" onclick="toggleMob()">✕</button>
+    <a onclick="showPage('home');toggleMob()">Home</a>
+    <a onclick="showPage('programs');toggleMob()">Programs</a>
+    <a onclick="showPage('plans');toggleMob()">Plans</a>
+    <a onclick="showPage('nutrition');toggleMob()">Nutrition</a>
+    <a onclick="showPage('gyms');toggleMob()">Gyms</a>
+    <a onclick="showPage('about');toggleMob()">About</a>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       HOME PAGE
+  ═══════════════════════════════════════════ -->
+  <div id="page-home" class="page active">
+
+    <!-- HERO -->
+    <section class="h-hero">
+      <div class="h-hero-left">
+      
+        <h1 class="h-h1">
+          <span class="outline">BREAK</span><br />
+          <span class="accent">YOUR</span><br />
+          LIMITS
+        </h1>
+        <p class="hero-sub">Stop making excuses. Start making progress!from unfit to unstoppable.</p>
+        <div class="hero-ctas">
+          <button class="btn-lime" onclick="showPage('plans')">Start Free Trial</button>
+          <button class="btn-ghost" onclick="showPage('programs')">View Programs →</button>
+        </div>
+      </div>
+      <div class="h-hero-right">
+        <div class="h-hero-right-img"></div>
+      </div>
+      <!-- Ticker -->
+      <div class="hero-ticker">
+        <div class="ticker-inner" id="ticker">
+          <span class="ticker-item">Strength</span><span class="ticker-sep">◆</span>
+          <span class="ticker-item">Endurance</span><span class="ticker-sep">◆</span>
+          <span class="ticker-item">Nutrition</span><span class="ticker-sep">◆</span>
+          <span class="ticker-item">Mindset</span><span class="ticker-sep">◆</span>
+          <span class="ticker-item">Community</span><span class="ticker-sep">◆</span>
+          <span class="ticker-item">Results</span><span class="ticker-sep">◆</span>
+          <span class="ticker-item">Strength</span><span class="ticker-sep">◆</span>
+          <span class="ticker-item">Endurance</span><span class="ticker-sep">◆</span>
+          <span class="ticker-item">Nutrition</span><span class="ticker-sep">◆</span>
+          <span class="ticker-item">Mindset</span><span class="ticker-sep">◆</span>
+          <span class="ticker-item">Community</span><span class="ticker-sep">◆</span>
+          <span class="ticker-item">Results</span><span class="ticker-sep">◆</span>
+        </div>
+      </div>
+      <div class="hero-scroll">SCROLL</div>
+    </section>
+
+    <!-- IMAGE SLIDER -->
+    <section class="slider-section">
+      <div class="slide-rail" id="slideRail">
+        <div class="slide-panel">
+          <div class="slide-panel-bg" style="background-image:url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=1600&q=80')"></div>
+          <div class="slide-caption">
+            <div class="sc-num">01 / 04</div>
+            <h2 class="sc-title">Elite Strength<br />Training</h2>
+            <p class="sc-sub">Forge raw power. Build muscle. Dominate your limits with progressive overload programming.</p>
+          </div>
+        </div>
+        <div class="slide-panel">
+          <div class="slide-panel-bg" style="background-image:url('https://images.unsplash.com/photo-1518611012118-696072aa579a?w=1600&q=80')"></div>
+          <div class="slide-caption">
+            <div class="sc-num">02 / 04</div>
+            <h2 class="sc-title">HIIT &amp;<br />Cardio Burn</h2>
+            <p class="sc-sub">High-intensity circuits engineered to incinerate fat and spike your endurance ceiling.</p>
+          </div>
+        </div>
+        <div class="slide-panel">
+          <div class="slide-panel-bg" style="background-image:url('https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=1600&q=80')"></div>
+          <div class="slide-caption">
+            <div class="sc-num">03 / 04</div>
+            <h2 class="sc-title">Yoga &amp;<br />Recovery</h2>
+            <p class="sc-sub">Restore. Rebalance. The mental edge that separates good athletes from great ones.</p>
+          </div>
+        </div>
+        <div class="slide-panel">
+          <div class="slide-panel-bg" style="background-image:url('https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=1600&q=80')"></div>
+          <div class="slide-caption">
+            <div class="sc-num">04 / 04</div>
+            <h2 class="sc-title">Precision<br />Nutrition</h2>
+            <p class="sc-sub">Science-backed fueling strategies that maximise every session, every day.</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-nav" id="slideNav">
+        <div class="slide-dot on" onclick="goSlide(0)"></div>
+        <div class="slide-dot" onclick="goSlide(1)"></div>
+        <div class="slide-dot" onclick="goSlide(2)"></div>
+        <div class="slide-dot" onclick="goSlide(3)"></div>
+      </div>
+      <div class="slide-arrows">
+        <button class="sarr" onclick="changeSlide(-1)">&#8592;</button>
+        <button class="sarr" onclick="changeSlide(1)">&#8594;</button>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats-diag">
+  <div class="stats-wrap">
+
+    <div class="stat-blk">
+      <div class="s-num">
+        <span class="cnt" data-t="2026">2026</span>
+        <span class="s-suf"></span>
+      </div>
+      <div class="s-lbl">Founded</div>
+    </div>
+
+    <div class="stat-blk">
+      <div class="s-num">
+        <span class="cnt" data-t="100">100</span>
+        <span class="s-suf">%</span>
+      </div>
+      <div class="s-lbl">Client Focused</div>
+    </div>
+
+    <div class="stat-blk">
+      <div class="s-num">
+        <span class="cnt" data-t="5">05</span>
+        <span class="s-suf">+</span>
+      </div>
+      <div class="s-lbl">Services</div>
+    </div>
+
+    <div class="stat-blk">
+      <div class="s-num">
+       <span class="cnt" data-t="999">999</span>
+<div class="s-lbl">Growth Vision</div>
+      
+      
+    </div>
+
+  </div>
+</section>
+
+   
+
+    <!-- BENTO PROGRAMS -->
+    <section class="prog-home">
+      <h2>Train <em>Smarter,</em><br />Harder, Better</h2>
+      <div class="prog-bento">
+        <div class="pb-item" onclick="showPage('programs')">
+          <div class="pb-bg" style="background-image:url('https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=900&q=80')"></div>
+          <div class="pb-overlay"></div>
+          <div class="pb-arrow"><i class="fas fa-arrow-right"></i></div>
+          <div class="pb-content"><span class="pb-tag">Featured</span><h3>Powerlifting<br />Fundamentals</h3></div>
+        </div>
+        <div class="pb-item" onclick="showPage('programs')">
+          <div class="pb-bg" style="background-image:url('https://images.unsplash.com/photo-1518611012118-696072aa579a?w=600&q=80')"></div>
+          <div class="pb-overlay"></div>
+          <div class="pb-arrow"><i class="fas fa-arrow-right"></i></div>
+          <div class="pb-content"><span class="pb-tag">Cardio</span><h3>HIIT Burn</h3></div>
+        </div>
+        <div class="pb-item" onclick="showPage('programs')">
+          <div class="pb-bg" style="background-image:url('https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600&q=80')"></div>
+          <div class="pb-overlay"></div>
+          <div class="pb-arrow"><i class="fas fa-arrow-right"></i></div>
+          <div class="pb-content"><span class="pb-tag">Yoga</span><h3>Power Flow</h3></div>
+        </div>
+        <div class="pb-item" onclick="showPage('programs')">
+          <div class="pb-bg" style="background-image:url('https://images.unsplash.com/photo-1546519638-68e109498ffc?w=600&q=80')"></div>
+          <div class="pb-overlay"></div>
+          <div class="pb-arrow"><i class="fas fa-arrow-right"></i></div>
+          <div class="pb-content"><span class="pb-tag">Sport</span><h3>Athletic<br />Conditioning</h3></div>
+        </div>
+        <div class="pb-item" onclick="showPage('nutrition')">
+          <div class="pb-bg" style="background-image:url('https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=600&q=80')"></div>
+          <div class="pb-overlay"></div>
+          <div class="pb-arrow"><i class="fas fa-arrow-right"></i></div>
+          <div class="pb-content"><span class="pb-tag">Nutrition</span><h3>Precision<br />Diet Plans</h3></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIDEO 2 -->
+    <section class="vid-section" style="background:var(--ink)">
+      <div class="vid-frame">
+        <iframe src="https://www.youtube.com/embed/BHY0FxzoKZE?controls=1&rel=0&mute=1" allowfullscreen></iframe>
+        <div class="vid-corner">RESULTS ◆ 2024</div>
+      </div>
+      <div class="vs-text">
+        <div class="eyebrow">Transformations</div>
+        <h2>Real People<br /><span class="str">Real Results</span></h2>
+        <p>Our members average 8kg of fat loss in 90 days. Not through starvation or gimmicks — through smart training, precision nutrition and the most supportive community in India.</p>
+        <ul class="vs-checklist">
+          <li>Average 8kg fat loss in 90 days</li>
+          <li>500+ documented transformations</li>
+          <li>6-week body recomposition program</li>
+          <li>Continuous support from day one</li>
+        </ul>
+        <button class="btn-lime" onclick="showPage('plans')">Start Your Transformation</button>
+      </div>
+    </section>
+
+    <!-- WHY US -->
+ <section class="why-section">
+  <div class="why-left">
+    <div class="why-left-tag">Why Us</div>
+    <h2>Why<br/>People<br/>Choose <em>U2F</em></h2>
+    <p>There are thousands of gyms in India. Here is exactly why members join us — and, more importantly, why they stay.</p>
+    <div class="why-key-stats">
+      <div class="wks-item"><span>UNFIT TO FIT</span><p></p></div>
+      <div class="wks-item"><span>LET'S GROW</span><p></p></div>
+      <div class="wks-item"><span>LET'S BUILD</span><p></p></div>
+    </div>
+  </div>
+  <div class="why-points">
+    <div class="why-point">
+      <div class="wp-num">01</div>
+      <div class="wp-body">
+        <h4>The U2F Progressive Protocol</h4>
+        <p>Every member follows a periodised training program designed by our Chief Fitness Officer. Your plan auto-adjusts every 4 weeks based on actual progress data. No two members train identically — this is the system behind our 94% retention rate.</p>
+      </div>
+    </div>
+    <div class="why-point">
+      <div class="wp-num">02</div>
+      <div class="wp-body">
+        <h4>Nutrition + Training as One System</h4>
+        <p>Most gyms hand you a membership and leave diet to chance. We treat training and nutrition as one integrated system. Gold and Platinum members get a nutritionist and trainer who communicate weekly — a coordinated approach almost unheard of at this price point.</p>
+      </div>
+    </div>
+    <div class="why-point">
+      <div class="wp-num">03</div>
+      <div class="wp-body">
+        <h4>Zero Toxic Gym Culture</h4>
+        <p>Strict anti-bullying and anti-intimidation policies are actively enforced. No unsolicited advice. No body shaming. No egos tolerated. We've removed mirrors from free-weight areas in 60% of locations — because fitness is about performance, not appearance.</p>
+      </div>
+    </div>
+    <div class="why-point">
+      <div class="wp-num">04</div>
+      <div class="wp-body">
+        <h4>Built for Indian Bodies & Lifestyles</h4>
+        <p>South Asian physiology and food culture is different from what most Western fitness content is designed for. Our programs and meal plans are built specifically for India — factoring in local diets, schedules and health priorities common in our population.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+    <!-- CTA -->
+    <section class="cta-home">
+      <div class="cta-inner">
+        <div class="cta-left">
+          <h2>Start <span class="hollow">FREE</span><br />Today</h2>
+          <div class="cta-tag">// 7 days. No credit card. No commitment.</div>
+        </div>
+        <div class="cta-right">
+          <p>Join 50,000+ Indians who chose to stop making excuses and start making progress. Your first 7 days are completely free — walk in, train hard, see the difference yourself.</p>
+          <button class="btn-lime" onclick="showPage('plans')">Claim Free Trial →</button>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- end #page-home -->
+
+  <!-- ═══════════════════════════════════════════
+       PROGRAMS PAGE
+  ═══════════════════════════════════════════ -->
+  <div id="page-programs" class="page">
+
+    <!-- HERO SPLIT -->
+    <div class="prog-hero">
+      <div class="prhero-left">
+        <div class="prhero-tag">What We Offer</div>
+        <h1>Train<br />Hard</h1>
+        <p style="color:rgba(255,255,255,.45);max-width:400px;line-height:1.8;font-size:.95rem">Science-backed programs for every goal — raw beginners to competitive athletes.</p>
+      </div>
+      <div class="prhero-right">
+        <div class="prhero-img-half" style="background-image:url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&q=80')"></div>
+        <div class="prhero-img-half" style="background-image:url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&q=80')"></div>
+      </div>
+    </div>
+
+    <!-- PROGRAM CARDS -->
+    <div class="progs-container">
+      <div class="prog-topbar">
+        <h2>All Programs</h2>
+        <div class="filter-row">
+          <button class="fb on" onclick="filterP(this,'all')">All</button>
+          <button class="fb" onclick="filterP(this,'strength')">Strength</button>
+          <button class="fb" onclick="filterP(this,'cardio')">Cardio</button>
+          <button class="fb" onclick="filterP(this,'yoga')">Yoga</button>
+          <button class="fb" onclick="filterP(this,'sport')">Sport</button>
+        </div>
+      </div>
+      <div class="prog-grid" id="progGrid">
+        <div class="prog-item" data-c="strength">
+          <div class="prog-item-img" style="background-image:url('https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=600&q=80')"></div>
+          <div class="prog-item-body">
+            <div class="prog-cat">Strength</div>
+            <h3>Powerlifting<br />Fundamentals</h3>
+            <p>Master squat, bench & deadlift. Progressive overload programming for raw power.</p>
+            <div class="prog-meta-row">
+              <span class="pm-tag"><i class="fas fa-clock"></i>60 min</span>
+              <span class="pm-tag"><i class="fas fa-signal"></i>All Levels</span>
+              <span class="pm-tag"><i class="fas fa-fire"></i>500 kcal</span>
+            </div>
+            <button class="prog-enroll" onclick="showPage('plans')">Enroll →</button>
+          </div>
+        </div>
+        <div class="prog-item" data-c="cardio">
+          <div class="prog-item-img" style="background-image:url('https://images.unsplash.com/photo-1518611012118-696072aa579a?w=600&q=80')"></div>
+          <div class="prog-item-body">
+            <div class="prog-cat">Cardio</div>
+            <h3>HIIT Burn<br />Circuit</h3>
+            <p>45-min explosive sessions. Maximum fat burn, peak metabolic conditioning.</p>
+            <div class="prog-meta-row">
+              <span class="pm-tag"><i class="fas fa-clock"></i>45 min</span>
+              <span class="pm-tag"><i class="fas fa-signal"></i>Intermediate</span>
+              <span class="pm-tag"><i class="fas fa-fire"></i>700 kcal</span>
+            </div>
+            <button class="prog-enroll" onclick="showPage('plans')">Enroll →</button>
+          </div>
+        </div>
+        <div class="prog-item" data-c="yoga">
+          <div class="prog-item-img" style="background-image:url('https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600&q=80')"></div>
+          <div class="prog-item-body">
+            <div class="prog-cat">Yoga</div>
+            <h3>Power Vinyasa<br />Flow</h3>
+            <p>Dynamic yoga sequences. Build strength, flexibility and mental clarity simultaneously.</p>
+            <div class="prog-meta-row">
+              <span class="pm-tag"><i class="fas fa-clock"></i>60 min</span>
+              <span class="pm-tag"><i class="fas fa-signal"></i>All Levels</span>
+              <span class="pm-tag"><i class="fas fa-fire"></i>300 kcal</span>
+            </div>
+            <button class="prog-enroll" onclick="showPage('plans')">Enroll →</button>
+          </div>
+        </div>
+        <div class="prog-item" data-c="strength">
+          <div class="prog-item-img" style="background-image:url('https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=600&q=80')"></div>
+          <div class="prog-item-body">
+            <div class="prog-cat">Strength</div>
+            <h3>Body Sculpt<br />&amp; Tone</h3>
+            <p>Resistance training for lean muscle and body recomposition. Beginner-friendly.</p>
+            <div class="prog-meta-row">
+              <span class="pm-tag"><i class="fas fa-clock"></i>50 min</span>
+              <span class="pm-tag"><i class="fas fa-signal"></i>Beginner</span>
+              <span class="pm-tag"><i class="fas fa-fire"></i>400 kcal</span>
+            </div>
+            <button class="prog-enroll" onclick="showPage('plans')">Enroll →</button>
+          </div>
+        </div>
+        <div class="prog-item" data-c="sport">
+          <div class="prog-item-img" style="background-image:url('https://images.unsplash.com/photo-1546519638-68e109498ffc?w=600&q=80')"></div>
+          <div class="prog-item-body">
+            <div class="prog-cat">Sport</div>
+            <h3>Athletic<br />Conditioning</h3>
+            <p>Sport-specific agility, stamina and explosive power for competitive athletes.</p>
+            <div class="prog-meta-row">
+              <span class="pm-tag"><i class="fas fa-clock"></i>75 min</span>
+              <span class="pm-tag"><i class="fas fa-signal"></i>Advanced</span>
+              <span class="pm-tag"><i class="fas fa-fire"></i>650 kcal</span>
+            </div>
+            <button class="prog-enroll" onclick="showPage('plans')">Enroll →</button>
+          </div>
+        </div>
+        <div class="prog-item" data-c="cardio">
+          <div class="prog-item-img" style="background-image:url('https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=600&q=80')"></div>
+          <div class="prog-item-body">
+            <div class="prog-cat">Cardio</div>
+            <h3>Zumba Dance<br />Fitness</h3>
+            <p>Latin-inspired high-energy dance workout. 550 calories gone — and you'll actually enjoy it.</p>
+            <div class="prog-meta-row">
+              <span class="pm-tag"><i class="fas fa-clock"></i>60 min</span>
+              <span class="pm-tag"><i class="fas fa-signal"></i>All Levels</span>
+              <span class="pm-tag"><i class="fas fa-fire"></i>550 kcal</span>
+            </div>
+            <button class="prog-enroll" onclick="showPage('plans')">Enroll →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCHEDULE -->
+    <div class="schedule-wrap">
+      <div class="sch-head">Weekly Schedule</div>
+      <div class="sch-grid">
+        <div class="sch-th">Time</div><div class="sch-th">Mon</div><div class="sch-th">Tue</div><div class="sch-th">Wed</div><div class="sch-th">Thu</div><div class="sch-th">Fri</div><div class="sch-th">Sat</div>
+        <div class="sch-time">06:00</div><div class="sch-cl str">Strength</div><div class="sch-cl car">HIIT</div><div class="sch-cl yog">Yoga</div><div class="sch-cl str">Strength</div><div class="sch-cl car">HIIT</div><div class="sch-cl yog">Yoga</div>
+        <div class="sch-time">08:00</div><div class="sch-cl car">Zumba</div><div class="sch-cl str">Sculpt</div><div class="sch-cl car">Zumba</div><div class="sch-cl str">Sculpt</div><div class="sch-cl yog">Flow</div><div class="sch-cl str">Power</div>
+        <div class="sch-time">17:30</div><div class="sch-cl yog">Yoga</div><div class="sch-cl car">HIIT</div><div class="sch-cl str">Power</div><div class="sch-cl car">Circuit</div><div class="sch-cl str">Strength</div><div class="sch-cl car">HIIT</div>
+        <div class="sch-time">19:00</div><div class="sch-cl str">Strength</div><div class="sch-cl yog">Meditate</div><div class="sch-cl car">Cardio</div><div class="sch-cl yog">Yoga</div><div class="sch-cl car">Zumba</div><div class="sch-cl str">Sculpt</div>
+      </div>
+    </div>
+
+    <!-- TRAINERS -->
+    <div class="trainers-wrap">
+      <div class="tr-head">Our Coaches</div>
+      <div class="tr-grid">
+        <div class="tr-card">
+          <div class="tr-img" style="background-image:url('https://images.unsplash.com/photo-1567013127542-490d757e51fc?w=400&q=80')"></div>
+          <div class="tr-body"><h3>Rahul Kapoor</h3><span>Strength & Conditioning</span><p>NSCA certified. 8 years. Former national powerlifting champion.</p></div>
+        </div>
+        <div class="tr-card">
+          <div class="tr-img" style="background-image:url('https://images.unsplash.com/photo-1594381898411-846e7d193883?w=400&q=80')"></div>
+          <div class="tr-body"><h3>Meera Pillai</h3><span>Yoga & Mindfulness</span><p>500-hour RYT certified. Trained in Rishikesh. 10 years transforming lives.</p></div>
+        </div>
+        <div class="tr-card">
+          <div class="tr-img" style="background-image:url('https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=400&q=80')"></div>
+          <div class="tr-body"><h3>Vikram Singh</h3><span>HIIT & Cardio</span><p>ACE certified. Specialist in metabolic conditioning and athletic performance.</p></div>
+        </div>
+        <div class="tr-card">
+          <div class="tr-img" style="background-image:url('https://images.unsplash.com/photo-1566492031773-4f4e44671857?w=400&q=80')"></div>
+          <div class="tr-body"><h3>Anjali Desai</h3><span>Nutrition + Fitness</span><p>Certified nutritionist & trainer. Expert in body recomposition strategies.</p></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end #page-programs -->
+
+  <!-- ═══════════════════════════════════════════
+       PLANS PAGE
+  ═══════════════════════════════════════════ -->
+  <div id="page-plans" class="page">
+
+    <div class="plans-hero">
+      <div class="plans-hero-tag">// Membership Plans</div>
+      <h1>Choose <span>Your</span><br />Weapon</h1>
+      <p>Three tiers. Infinite potential. Every plan includes our app, progress tracking and the U2F community. Start free — upgrade anytime.</p>
+      <div class="billing-tog">
+        <span class="btl on" id="bMonthly" onclick="setBill('monthly')">Monthly</span>
+        <div class="bswitch" id="bSwitch" onclick="toggleBill()"><div class="bknob"></div></div>
+        <span class="btl" id="bYearly" onclick="setBill('yearly')">Yearly <span class="bsave">Save 20%</span></span>
+      </div>
+    </div>
+
+    <div class="plans-cards">
+      <!-- SILVER -->
+      <div class="plan-c">
+        <div class="plan-badge-icon">🥈</div>
+        <div class="plan-tier silver-t">Silver</div>
+        <div class="plan-price-row">
+          <span class="pcur">₹</span>
+          <span class="pamt" data-m="1499" data-y="1199">1499</span>
+          <span class="pper">/month</span>
+        </div>
+        <p class="plan-desc">Health & Exercise Essentials — everything you need to get started.</p>
+        <ul class="plan-feats">
+          <li><div class="feat-dot"></div>Unlimited gym access</li>
+          <li><div class="feat-dot"></div>All strength & cardio classes</li>
+          <li><div class="feat-dot"></div>Locker room access</li>
+          <li><div class="feat-dot"></div>U2F app + workout tracking</li>
+          <li><div class="feat-dot"></div>Basic meal plan templates</li>
+          <li class="off"><div class="feat-dot off"></div>Nutritionist sessions</li>
+          <li class="off"><div class="feat-dot off"></div>Personal training sessions</li>
+          <li class="off"><div class="feat-dot off"></div>Spa & recovery access</li>
+        </ul>
+        <button class="plan-btn-c" onclick="openPlan('Silver')">Start Silver →</button>
+      </div>
+      <!-- GOLD -->
+      <div class="plan-c featured">
+        <div class="plan-badge-icon">🥇</div>
+        <div class="plan-tier gold-t">Gold</div>
+        <div class="plan-price-row">
+          <span class="pcur">₹</span>
+          <span class="pamt" data-m="2999" data-y="2399">2999</span>
+          <span class="pper">/month</span>
+        </div>
+        <p class="plan-desc">Exercise + Expert Nutrition Coaching — the complete transformation package.</p>
+        <ul class="plan-feats">
+          <li><div class="feat-dot"></div>Everything in Silver</li>
+          <li><div class="feat-dot"></div>2 nutritionist sessions / week</li>
+          <li><div class="feat-dot"></div>Personalised meal plans</li>
+          <li><div class="feat-dot"></div>Body composition analysis</li>
+          <li><div class="feat-dot"></div>All group fitness classes</li>
+          <li><div class="feat-dot"></div>Yoga & mindfulness access</li>
+          <li class="off"><div class="feat-dot off"></div>Personal training sessions</li>
+          <li class="off"><div class="feat-dot off"></div>Spa & recovery access</li>
+        </ul>
+        <button class="plan-btn-c feat-b" onclick="openPlan('Gold')">Start Gold →</button>
+      </div>
+      <!-- PLATINUM -->
+      <div class="plan-c">
+        <div class="plan-badge-icon">💎</div>
+        <div class="plan-tier plat-t">Platinum</div>
+        <div class="plan-price-row">
+          <span class="pcur">₹</span>
+          <span class="pamt" data-m="4999" data-y="3999">4999</span>
+          <span class="pper">/month</span>
+        </div>
+        <p class="plan-desc">All-inclusive elite experience — the complete arsenal for serious transformers.</p>
+        <ul class="plan-feats">
+          <li><div class="feat-dot"></div>Everything in Gold</li>
+          <li><div class="feat-dot"></div>4 nutritionist sessions / week</li>
+          <li><div class="feat-dot"></div>4 personal training sessions / week</li>
+          <li><div class="feat-dot"></div>Spa, sauna & recovery room</li>
+          <li><div class="feat-dot"></div>Priority class booking</li>
+          <li><div class="feat-dot"></div>2 guest passes / month</li>
+          <li><div class="feat-dot"></div>Sports coaching access</li>
+          <li><div class="feat-dot"></div>Dedicated wellness manager</li>
+        </ul>
+        <button class="plan-btn-c" onclick="openPlan('Platinum')">Start Platinum →</button>
+      </div>
+    </div>
+
+    <!-- FEATURE MATRIX -->
+    <div class="compare-wrap">
+      <div class="cmp-title">Feature Matrix</div>
+      <table class="cmp-table">
+        <thead>
+          <tr><th>Feature</th><th>Silver</th><th>Gold</th><th>Platinum</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Gym Access</td><td class="cmp-y">✓</td><td class="cmp-y">✓</td><td class="cmp-y">✓</td></tr>
+          <tr><td>All Classes</td><td class="cmp-y">✓</td><td class="cmp-y">✓</td><td class="cmp-y">✓</td></tr>
+          <tr><td>Nutritionist</td><td class="cmp-n">—</td><td class="cmp-y">2×/wk</td><td class="cmp-y">4×/wk</td></tr>
+          <tr><td>Personal Training</td><td class="cmp-n">—</td><td class="cmp-n">—</td><td class="cmp-y">4×/wk</td></tr>
+          <tr><td>Meal Plans</td><td>Basic</td><td class="cmp-y">Premium</td><td class="cmp-y">Elite</td></tr>
+          <tr><td>Body Analysis</td><td class="cmp-n">—</td><td class="cmp-y">Monthly</td><td class="cmp-y">Weekly</td></tr>
+          <tr><td>Spa & Recovery</td><td class="cmp-n">—</td><td class="cmp-n">—</td><td class="cmp-y">✓</td></tr>
+          <tr><td>Guest Passes</td><td class="cmp-n">—</td><td class="cmp-n">—</td><td class="cmp-y">2/month</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div><!-- end #page-plans -->
+
+  <!-- ═══════════════════════════════════════════
+       NUTRITION PAGE
+  ═══════════════════════════════════════════ -->
+  <div id="page-nutrition" class="page">
+
+    <div class="nut-hero">
+      <div class="nh-left">
+        <div class="nh-tag">Fuel Your Body</div>
+        <h1>Eat <em>Right.</em><br />Perform<br />Better.</h1>
+        <p>Fitness is 70% what you eat. Our certified nutritionists craft personalised plans rooted in science — no crash diets, no starvation, just sustainable results.</p>
+        <button class="btn-lime" onclick="showPage('plans')">Get a Nutrition Plan</button>
+      </div>
+      <div class="nh-right"><div class="nh-right-img"></div></div>
+    </div>
+
+    <div class="nut-stats">
+      <div class="ns-item"><div class="ns-num">95%</div><div class="ns-lbl">Report better energy levels</div></div>
+      <div class="ns-item"><div class="ns-num">8kg</div><div class="ns-lbl">Average fat loss in 90 days</div></div>
+      <div class="ns-item"><div class="ns-num">10+</div><div class="ns-lbl">Expert nutritionists</div></div>
+      <div class="ns-item"><div class="ns-num">100%</div><div class="ns-lbl">Personalised plans</div></div>
+    </div>
+
+    <div class="meals-section">
+      <h2>Nutrition <em>Programs</em></h2>
+      <p class="meals-sub"></p>
+      <div class="meals-grid">
+        <div class="meal-c">
+          <div class="meal-icon-c"><i class="fas fa-leaf"></i></div>
+          <h3>Fat Loss Protocol</h3>
+          <p>Calorie-controlled plans with elevated protein to preserve muscle while systematically burning fat.</p>
+          <div class="meal-tags"><span class="meal-tag">High Protein</span><span class="meal-tag">Calorie Deficit</span><span class="meal-tag">Flexible</span></div>
+          <button class="meal-btn" onclick="showPage('plans')">Get Started →</button>
+        </div>
+        <div class="meal-c">
+          <div class="meal-icon-c"><i class="fas fa-bolt"></i></div>
+          <h3>Performance Fuel</h3>
+          <p>Optimised macros for athletes and serious gym-goers demanding peak performance every session.</p>
+          <div class="meal-tags"><span class="meal-tag">Carb Cycling</span><span class="meal-tag">Pre/Post Workout</span><span class="meal-tag">Supplements</span></div>
+          <button class="meal-btn" onclick="showPage('plans')">Get Started →</button>
+        </div>
+        <div class="meal-c">
+          <div class="meal-icon-c"><i class="fas fa-seedling"></i></div>
+          <h3>Clean Living Plan</h3>
+          <p>Whole food nutrition for overall wellness, sustained energy and long-term metabolic health.</p>
+          <div class="meal-tags"><span class="meal-tag">Anti-Inflammatory</span><span class="meal-tag">Gut Health</span><span class="meal-tag">Whole Foods</span></div>
+          <button class="meal-btn" onclick="showPage('plans')">Get Started →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CALORIE CALCULATOR -->
+    <div class="calc-section">
+      <h2>Calorie <em>Calculator</em></h2>
+      <div class="calc-grid">
+        <div class="cform">
+          <div class="cf-row"><label>Age</label><input type="number" id="cAge" value="25" /></div>
+          <div class="cf-row"><label>Weight (kg)</label><input type="number" id="cWeight" value="70" /></div>
+          <div class="cf-row"><label>Height (cm)</label><input type="number" id="cHeight" value="170" /></div>
+          <div class="cf-row"><label>Gender</label>
+            <select id="cGender"><option value="male">Male</option><option value="female">Female</option></select>
+          </div>
+          <div class="cf-row"><label>Activity Level</label>
+            <select id="cActivity">
+              <option value="1.2">Sedentary</option>
+              <option value="1.375">Lightly Active</option>
+              <option value="1.55" selected>Moderately Active</option>
+              <option value="1.725">Very Active</option>
+              <option value="1.9">Extremely Active</option>
+            </select>
+          </div>
+          <div class="cf-row"><label>Goal</label>
+            <select id="cGoal">
+              <option value="-500">Lose Weight</option>
+              <option value="0" selected>Maintain</option>
+              <option value="500">Gain Muscle</option>
+            </select>
+          </div>
+          <button class="calc-btn" onclick="calcCals()">Calculate →</button>
+        </div>
+        <div class="calc-result-panel">
+          <div class="crp-num" id="crpNum">—</div>
+          <div class="crp-unit">kcal / day</div>
+          <div class="crp-macros" id="crpMacros"></div>
+          <p class="crp-hint" id="crpHint">Enter your details and hit calculate</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- NUTRITIONISTS -->
+    <div class="nutri-experts">
+      <h2>Our Nutritionists</h2>
+      <div class="ne-grid">
+        <div class="ne-card">
+          <div class="ne-img" style="background-image:url('https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400&q=80')"></div>
+          <div class="ne-body"><h3>Dr. Sneha Joshi</h3><span>Clinical Nutritionist</span><p>PhD Food Science. 12 years specialising in sustainable weight management.</p></div>
+        </div>
+        <div class="ne-card">
+          <div class="ne-img" style="background-image:url('https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=400&q=80')"></div>
+          <div class="ne-body"><h3>Kavya Reddy</h3><span>Sports Dietician</span><p>RD certified. Works with professional athletes on performance nutrition strategies.</p></div>
+        </div>
+        <div class="ne-card">
+          <div class="ne-img" style="background-image:url('https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&q=80')"></div>
+          <div class="ne-body"><h3>Rohan Agarwal</h3><span>Wellness Coach</span><p>Holistic approach combining Ayurveda with modern nutritional science.</p></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end #page-nutrition -->
+
+  <!-- ═══════════════════════════════════════════
+       FIND GYMS PAGE
+  ═══════════════════════════════════════════ -->
+  <div id="page-gyms" class="page">
+
+    <div class="gyms-hero">
+      <div class="gyms-hero-tag"></div>
+      <h1>Find Your<br /><em>Arena</em></h1>
+      <p>85+ Locations · Pan-India · One near you · Always open</p>
+    </div>
+
+    <div class="gyms-main">
+      <div style="display:flex;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:3rem">
+        <div class="gym-search">
+          <input type="text" id="gymIn" placeholder="Search city or area (Mumbai, Koramangala...)" />
+          <button onclick="findGym()">Search</button>
+        </div>
+        <button class="gym-loc-btn" onclick="geoGym()"><i class="fas fa-location-arrow"></i> Use My Location</button>
+      </div>
+
+      <!-- Map placeholder / Google embed -->
+      <div class="map-area" id="mapArea">
+        <div class="map-ph">
+          <i class="fas fa-satellite-dish map-ph-icon"></i>
+          <h3>Gym Locator</h3>
+          <p>// Search a city or use your location to activate the map</p>
+          <button class="btn-neon" onclick="geoGym()"><i class="fas fa-location-arrow"></i> Activate Location</button>
+        </div>
+      </div>
+      <div class="google-embed" id="gEmbed">
+        <iframe id="gFrame" height="500" frameborder="0" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+
+      <!-- Location cards -->
+      <div class="loc-grid">
+        <div class="loc-card" onclick="openMap('gyms in Ahmedabad')">
+          <div class="loc-card-top"><div class="lc-num">01</div><div class="lc-open">Open Now</div></div>
+          <h3>Ahmedabad — SG Highway</h3>
+          <div class="lc-info">
+            <p><i class="fas fa-map-marker-alt"></i>SG Highway, Ahmedabad, Gujarat</p>
+            <p><i class="fas fa-clock"></i>5:00 AM – 11:00 PM</p>
+            <p><i class="fas fa-phone"></i>+91 79001 23456</p>
+          </div>
+          <div class="lc-amenities"><span class="lc-am">Pool</span><span class="lc-am">Sauna</span><span class="lc-am">Parking</span></div>
+        </div>
+        <div class="loc-card" onclick="openMap('gyms in Bandra Mumbai')">
+          <div class="loc-card-top"><div class="lc-num">02</div><div class="lc-open">Open Now</div></div>
+          <h3>Mumbai — Bandra West</h3>
+          <div class="lc-info">
+            <p><i class="fas fa-map-marker-alt"></i>Bandra West, Mumbai, Maharashtra</p>
+            <p><i class="fas fa-clock"></i>5:00 AM – 12:00 AM</p>
+            <p><i class="fas fa-phone"></i>+91 22001 23456</p>
+          </div>
+          <div class="lc-amenities"><span class="lc-am">CrossFit</span><span class="lc-am">Spin</span><span class="lc-am">Cafe</span></div>
+        </div>
+        <div class="loc-card" onclick="openMap('gyms in Koramangala Bangalore')">
+          <div class="loc-card-top"><div class="lc-num">03</div><div class="lc-open">Open Now</div></div>
+          <h3>Bangalore — Koramangala</h3>
+          <div class="lc-info">
+            <p><i class="fas fa-map-marker-alt"></i>Koramangala 5th Block, Bangalore</p>
+            <p><i class="fas fa-clock"></i>5:00 AM – 11:00 PM</p>
+            <p><i class="fas fa-phone"></i>+91 80001 23456</p>
+          </div>
+          <div class="lc-amenities"><span class="lc-am">Pool</span><span class="lc-am">Boxing</span><span class="lc-am">Yoga</span></div>
+        </div>
+        <div class="loc-card" onclick="openMap('gyms in Connaught Place Delhi')">
+          <div class="loc-card-top"><div class="lc-num">04</div><div class="lc-open">Open Now</div></div>
+          <h3>Delhi — Connaught Place</h3>
+          <div class="lc-info">
+            <p><i class="fas fa-map-marker-alt"></i>Connaught Place, New Delhi</p>
+            <p><i class="fas fa-clock"></i>6:00 AM – 10:00 PM</p>
+            <p><i class="fas fa-phone"></i>+91 11001 23456</p>
+          </div>
+          <div class="lc-amenities"><span class="lc-am">Sauna</span><span class="lc-am">Pilates</span><span class="lc-am">Cafe</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end #page-gyms -->
+
+  <!-- ═══════════════════════════════════════════
+       ABOUT PAGE
+  ═══════════════════════════════════════════ -->
+  <div id="page-about" class="page">
+
+    <div class="about-mast">
+      <div class="am-left">
+        <div class="am-tag">// Who We Are</div>
+        <h1>Our <span>Story</span></h1>
+        <p>Born from personal failure. Built on relentless discipline. Unfit to Fit is not a gym company — it's a proof of concept that transaaformation is available to everyone.</p>
+      </div>
+      <div class="am-right">
+        <div class="am-right-img"></div>
+        <div class="am-yr">2009</div>
+      </div>
+    </div>
+
+    <div class="story-section">
+      <div class="ss-left">
+        <div class="ss-num">01</div>
+        <h2>The <em>Origin</em><br />Story</h2>
+      </div>
+      <div class="ss-right">
+        <p>We believe fitness is not about perfection it’s about progress. Whether you're just starting or getting back on track, we’re here to guide you every step of the way.No judgment, no pressure  just real support, real plans, and real results.Because everyone deserves to feel confident and strong.</p>
+        
+        <div class="ss-values">
+          <div class="sv-item"><i class="fas fa-heart"></i><h4>Passion</h4><p>We live and breathe fitness every day</p></div>
+          <div class="sv-item"><i class="fas fa-users"></i><h4>Community</h4><p>Stronger together, without exception</p></div>
+          <div class="sv-item"><i class="fas fa-shield-alt"></i><h4>Integrity</h4><p>No shortcuts. Only real results.</p></div>
+          <div class="sv-item"><i class="fas fa-rocket"></i><h4>Science</h4><p>Evidence-based everything, always</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-section">
+      <div class="cs-left">
+        <h2>Get In <em>Touch</em></h2>
+        <div class="form-field"><label>Your Name</label><input type="text" placeholder="Raj Malhotra" /></div>
+        <div class="form-field"><label>Email Address</label><input type="email" placeholder="raj@example.com" /></div>
+        <div class="form-field"><label>Subject</label><input type="text" placeholder="Membership enquiry" /></div>
+        <div class="form-field"><label>Message</label><textarea rows="4" placeholder="Tell us how we can help..."></textarea></div>
+        <button class="btn-rust" onclick="alert('Message sent! We\'ll reply within 24 hours.')">Send Message →</button>
+      </div>
+      <div class="cs-right">
+        
+        <div class="ci-item"><div class="ci-icon"><i class="fas fa-phone"></i></div><div class="ci-text"><h4>Toll Free</h4><p>1800-123-4567</p></div></div>
+        <div class="ci-item"><div class="ci-icon"><i class="fas fa-envelope"></i></div><div class="ci-text"><h4>Email</h4><p>hello@unfittofit.in</p></div></div>
+        <div class="ci-item" style="border:none"><div class="ci-icon"><i class="fas fa-clock"></i></div><div class="ci-text"><h4>Support Hours</h4><p>Monday – Saturday, 8AM–8PM</p></div></div>
+        <div class="social-row">
+          <div class="soc-btn"><i class="fab fa-instagram"></i></div>
+          <div class="soc-btn"><i class="fab fa-youtube"></i></div>
+          <div class="soc-btn"><i class="fab fa-twitter"></i></div>
+          <div class="soc-btn"><i class="fab fa-facebook"></i></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end #page-about -->
+
+  <!-- ═══════════════════════════════════════════
+       CHATBOT
+  ═══════════════════════════════════════════ -->
+  <div class="chat-fab" id="chatFab" onclick="toggleChat()">
+    <i class="fas fa-comment-bolt"></i>
+    <div class="chat-badge" id="chatBadge">1</div>
+  </div>
+
+  <div class="chatbox" id="chatbox">
+    <div class="cb-header">
+      <div class="cb-hinfo">
+        <div class="cb-av"><i class="fas fa-robot"></i></div>
+        <div class="cb-htext">
+          <strong>FitBot_v2</strong>
+          <span>● Online · AI Powered</span>
+        </div>
+      </div>
+      <button class="cb-close" onclick="toggleChat()">✕</button>
+    </div>
+    <div class="cb-messages" id="cbMsgs">
+      <div class="msg-row">
+        <div>
+          <div class="msg-prefix">FitBot_v2 //</div>
+          <div class="msg-bub">Initiating... 💪 I'm FitBot, your AI fitness assistant. Ask me about plans, programs, nutrition or finding nearby gyms!</div>
+        </div>
+      </div>
+    </div>
+    <div class="cb-quick">
+      <button class="cb-q" onclick="qChat('What plans do you offer?')">Plans</button>
+      <button class="cb-q" onclick="qChat('Find a gym near me')">Find Gym</button>
+      <button class="cb-q" onclick="qChat('Tell me about nutrition coaching')">Nutrition</button>
+      <button class="cb-q" onclick="qChat('How do I start?')">Get Started</button>
+    </div>
+    <div class="cb-input-row">
+      <input type="text" class="cb-input" id="cbIn" placeholder="// type your question..." onkeypress="if(event.key==='Enter') sendMsg()" />
+      <button class="cb-send" onclick="sendMsg()"><i class="fas fa-paper-plane"></i></button>
+    </div>
+  </div>
+
+  <!-- PLAN MODAL -->
+ <div class="modal-box" id="mBox">
+    <button class="modal-close" onclick="closePlanModal()">✕</button>
+    <h3>Join <em id="mPlan">Silver</em></h3>
+    <p>// 7-day free trial · Cancel anytime</p>
+    <input id="mName"  class="m-input" type="text"  placeholder="Full name" />
+    <input id="mEmail" class="m-input" type="email" placeholder="Email address" />
+    <input id="mPhone" class="m-input" type="tel"   placeholder="Phone number" />
+    <button class="btn-lime" onclick="confirmModal()" style="width:100%;margin-top:.5rem">Start Free Trial →</button>
+</div>
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════ -->
+  <footer>
+    <div class="footer-inner">
+      <div class="f-brand">
+        <p>MADE BY:- Thakkar Foram </p>
+        <div class="n-logo" style="margin-bottom:1.25rem;display:inline-block">UN<em>FIT</em>2FIT</div>
+        <div style="display:flex;gap:.5rem;margin-top:1rem">
+          <div class="soc-btn" style="background:rgba(255,255,255,.05)"><i class="fab fa-instagram"></i></div>
+          <div class="soc-btn" style="background:rgba(255,255,255,.05)"><i class="fab fa-youtube"></i></div>
+          <div class="soc-btn" style="background:rgba(255,255,255,.05)"><i class="fab fa-twitter"></i></div>
+        </div>
+      </div>
+      <div class="f-col"><h5>Company</h5><a onclick="showPage('about')">About Us</a><a>Careers</a><a>Press</a><a>Blog</a></div>
+      <div class="f-col"><h5>Products</h5><a onclick="showPage('plans')">Memberships</a><a onclick="showPage('programs')">Programs</a><a onclick="showPage('nutrition')">Nutrition</a><a onclick="showPage('gyms')">Find Gyms</a></div>
+      <div class="f-col"><h5>Support</h5><a>FAQ</a><a onclick="showPage('about')">Contact Us</a><a>Refund Policy</a><a>Terms of Service</a></div>
+    </div>
+    <div class="footer-bot">
+      <p>Unfit to Fit · Made for a fitter India</p>
+      <div style="display:flex;gap:.5rem">
+        <div class="soc-btn" style="background:transparent;border:1px solid rgba(255,255,255,.08);width:32px;height:32px;font-size:.8rem"><i class="fab fa-instagram"></i></div>
+        <div class="soc-btn" style="background:transparent;border:1px solid rgba(255,255,255,.08);width:32px;height:32px;font-size:.8rem"><i class="fab fa-youtube"></i></div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Our JavaScript -->
+  <script src="app.js"></script>
+<script src="api-calls.js"></script>
+</body>
+</html>
